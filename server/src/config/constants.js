@@ -1,0 +1,133 @@
+export const ROLES = {
+  CITIZEN: 'CITIZEN',
+  DEPARTMENT_ADMIN: 'DEPARTMENT_ADMIN',
+  FIELD_WORKER: 'FIELD_WORKER',
+  MUNICIPAL_ADMIN: 'MUNICIPAL_ADMIN',
+  SUPER_ADMIN: 'SUPER_ADMIN',
+};
+
+export const ALL_ROLES = Object.values(ROLES);
+
+export const ISSUE_CATEGORIES = [
+  'Roads and potholes',
+  'Garbage and sanitation',
+  'Streetlights',
+  'Water leakage',
+  'Drainage and sewage',
+  'Electricity infrastructure',
+  'Public property damage',
+  'Other civic issues',
+];
+
+export const ISSUE_STATUSES = {
+  SUBMITTED: 'SUBMITTED',
+  UNDER_REVIEW: 'UNDER_REVIEW',
+  VERIFIED: 'VERIFIED',
+  ASSIGNED: 'ASSIGNED',
+  ACCEPTED: 'ACCEPTED',
+  IN_PROGRESS: 'IN_PROGRESS',
+  RESOLVED: 'RESOLVED',
+  CITIZEN_VERIFICATION: 'CITIZEN_VERIFICATION',
+  CLOSED: 'CLOSED',
+  REOPENED: 'REOPENED',
+  REJECTED: 'REJECTED',
+};
+
+export const ALL_ISSUE_STATUSES = Object.values(ISSUE_STATUSES);
+
+export const PRIORITY_LEVELS = {
+  CRITICAL: 'CRITICAL',
+  HIGH: 'HIGH',
+  MEDIUM: 'MEDIUM',
+  LOW: 'LOW',
+};
+
+export const ALL_PRIORITY_LEVELS = Object.values(PRIORITY_LEVELS);
+
+export const DUPLICATE_CLASSIFICATION = {
+  STRONG_DUPLICATE: 'STRONG_DUPLICATE',
+  ADMIN_REVIEW: 'ADMIN_REVIEW',
+  SEPARATE: 'SEPARATE',
+};
+
+export const ALLOWED_STATUS_TRANSITIONS = {
+  [ISSUE_STATUSES.SUBMITTED]: [
+    ISSUE_STATUSES.UNDER_REVIEW,
+    ISSUE_STATUSES.VERIFIED,
+    ISSUE_STATUSES.REJECTED,
+  ],
+  [ISSUE_STATUSES.UNDER_REVIEW]: [
+    ISSUE_STATUSES.VERIFIED,
+    ISSUE_STATUSES.ASSIGNED,
+    ISSUE_STATUSES.REJECTED,
+  ],
+  [ISSUE_STATUSES.VERIFIED]: [
+    ISSUE_STATUSES.ASSIGNED,
+    ISSUE_STATUSES.REJECTED,
+  ],
+  [ISSUE_STATUSES.ASSIGNED]: [
+    ISSUE_STATUSES.ACCEPTED,
+    ISSUE_STATUSES.UNDER_REVIEW,
+    ISSUE_STATUSES.ASSIGNED,
+    ISSUE_STATUSES.REJECTED,
+  ],
+  [ISSUE_STATUSES.ACCEPTED]: [
+    ISSUE_STATUSES.IN_PROGRESS,
+    ISSUE_STATUSES.ASSIGNED,
+  ],
+  [ISSUE_STATUSES.IN_PROGRESS]: [
+    ISSUE_STATUSES.RESOLVED,
+    ISSUE_STATUSES.CITIZEN_VERIFICATION,
+  ],
+  [ISSUE_STATUSES.RESOLVED]: [
+    ISSUE_STATUSES.CITIZEN_VERIFICATION,
+    ISSUE_STATUSES.CLOSED,
+    ISSUE_STATUSES.REOPENED,
+  ],
+  [ISSUE_STATUSES.CITIZEN_VERIFICATION]: [
+    ISSUE_STATUSES.CLOSED,
+    ISSUE_STATUSES.REOPENED,
+  ],
+  [ISSUE_STATUSES.REOPENED]: [
+    ISSUE_STATUSES.UNDER_REVIEW,
+    ISSUE_STATUSES.VERIFIED,
+    ISSUE_STATUSES.ASSIGNED,
+  ],
+  [ISSUE_STATUSES.CLOSED]: [
+    ISSUE_STATUSES.REOPENED,
+  ],
+  [ISSUE_STATUSES.REJECTED]: [
+    ISSUE_STATUSES.UNDER_REVIEW,
+  ],
+};
+
+export const SEVERITY_SCORES = {
+  LOW: 25,
+  MEDIUM: 50,
+  HIGH: 80,
+  CRITICAL: 100,
+};
+
+export const CATEGORY_RISK_DEFAULTS = {
+  'Electricity infrastructure': 95,
+  'Water leakage': 85,
+  'Drainage and sewage': 80,
+  'Roads and potholes': 75,
+  'Streetlights': 65,
+  'Garbage and sanitation': 60,
+  'Public property damage': 55,
+  'Other civic issues': 40,
+};
+
+export const SOCKET_EVENTS = {
+  ISSUE_CREATED: 'issue:created',
+  ISSUE_UPDATED: 'issue:updated',
+  ISSUE_ASSIGNED: 'issue:assigned',
+  ISSUE_DUPLICATE_DETECTED: 'issue:duplicate_detected',
+  TASK_ASSIGNED: 'task:assigned',
+  TASK_ACCEPTED: 'task:accepted',
+  TASK_COMPLETED: 'task:completed',
+  NOTIFICATION_NEW: 'notification:new',
+  SLA_WARNING: 'sla:warning',
+  SLA_BREACHED: 'sla:breached',
+};

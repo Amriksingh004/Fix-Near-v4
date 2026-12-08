@@ -290,9 +290,14 @@ describe('FixNear Full-Stack REST API Integration Tests', () => {
       .set('Authorization', `Bearer ${municipalToken}`);
     expect(readAllRes.status).toBe(200);
 
-    // Public transparency dashboard omits private citizen info
-    const pubRes = await request(app).get('/api/analytics/public');
+    // Public transparency dashboard omits private citizen info and allows production EC2 CORS origin
+    const pubRes = await request(app)
+      .get('/api/analytics/public')
+      .set('Origin', 'http://18.234.31.235:5173');
     expect(pubRes.status).toBe(200);
+    expect(pubRes.headers['content-type']).toMatch(/application\/json/);
+    expect(pubRes.headers['access-control-allow-origin']).toBe('http://18.234.31.235:5173');
+    expect(pubRes.headers['access-control-allow-credentials']).toBe('true');
     expect(pubRes.body.data.summary.total).toBeGreaterThan(0);
     for (const item of pubRes.body.data.mapIssues) {
       expect(item.reportedBy).toBeUndefined();

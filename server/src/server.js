@@ -14,8 +14,8 @@ async function startServer() {
   initSocketServer(httpServer);
   startSLAScheduler();
 
-  httpServer.listen(env.port, () => {
-    console.log(`FixNear server running on http://localhost:${env.port}`);
+  httpServer.listen(env.port, '0.0.0.0', () => {
+    console.log(`FixNear server running on http://0.0.0.0:${env.port}`);
   });
 }
 

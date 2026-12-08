@@ -1,0 +1,35 @@
+services:
+  frontend:
+    image: amrik252/fixnear-frontend:v1
+    container_name: fix-client-container
+    ports:
+      - "5173:5173"
+    depends_on:
+     - backend
+    restart: unless-stopped
+
+  backend:
+    image: amrik252/fixnear-backend:v1
+    container_name: fix--server-container
+    ports:
+     - "5000:5000"
+    env_file:
+     - ./server/.env
+    depends_on:
+     - mongodb
+    restart: unless-stopped
+
+  
+  mongodb:
+    image: mongo:8
+    container_name: fix-near-mongo-container
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    restart: unless-stopped
+
+volumes:
+    mongodb_data:
+       
+

@@ -33,7 +33,11 @@ export function formatRelativeTime(dateValue) {
 export function resolveAssetUrl(url) {
   if (!url) return '';
   if (url.startsWith('http://') || url.startsWith('https://')) return url;
-  const apiUrl = import.meta.env.VITE_API_URL || '';
-  const baseOrigin = apiUrl.replace(/\/api\/?$/, '');
-  return `${baseOrigin}${url}`;
+  const apiUrl = (
+    import.meta.env.VITE_API_URL ||
+    (import.meta.env.PROD ? 'http://18.234.31.235:5000/api' : '')
+  ).trim();
+  const baseOrigin = apiUrl.replace(/\/api\/?$/, '').replace(/\/+$/, '');
+  const normalizedPath = url.startsWith('/') ? url : `/${url}`;
+  return `${baseOrigin}${normalizedPath}`;
 }

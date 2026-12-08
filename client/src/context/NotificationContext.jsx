@@ -43,7 +43,12 @@ export function NotificationProvider({ children }) {
     const token = getAccessToken();
     if (!token) return;
 
-    const socketUrl = import.meta.env.VITE_SOCKET_URL || window.location.origin;
+    const fallbackSocketUrl = import.meta.env.PROD
+      ? 'http://18.234.31.235:5000'
+      : window.location.origin;
+    const socketUrl = (import.meta.env.VITE_SOCKET_URL || fallbackSocketUrl)
+      .trim()
+      .replace(/\/+$/, '');
     const socket = io(socketUrl, {
       auth: { token },
       transports: ['websocket', 'polling'],

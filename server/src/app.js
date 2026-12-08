@@ -3,7 +3,7 @@ import cors from 'cors';
 import express from 'express';
 import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
-import { env } from './config/env.js';
+import { corsOriginValidator } from './config/env.js';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler.js';
 import { uploadsRoot } from './middleware/upload.js';
 import {
@@ -32,7 +32,7 @@ export function createApp() {
   );
   app.use(
     cors({
-      origin: env.clientUrl,
+      origin: corsOriginValidator,
       credentials: true,
     })
   );

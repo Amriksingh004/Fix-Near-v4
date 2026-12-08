@@ -1,6 +1,19 @@
 import axios from 'axios';
 
-const API_BASE_URL = import.meta.env.VITE_API_URL || '/api';
+const PRODUCTION_API_URL = 'http://18.234.31.235:5000/api';
+
+function resolveApiBaseUrl() {
+  const raw = (import.meta.env.VITE_API_URL || '').trim();
+  if (raw) {
+    const withoutTrailingSlash = raw.replace(/\/+$/, '');
+    return withoutTrailingSlash.endsWith('/api')
+      ? withoutTrailingSlash
+      : `${withoutTrailingSlash}/api`;
+  }
+  return import.meta.env.PROD ? PRODUCTION_API_URL : '/api';
+}
+
+const API_BASE_URL = resolveApiBaseUrl();
 
 const api = axios.create({
   baseURL: API_BASE_URL,
@@ -24,6 +37,9 @@ export function getAccessToken() {
 }
 
 api.interceptors.request.use((config) => {
+  if (config.url && config.url.startsWith('/api/')) {
+    config.url = config.url.slice(4);
+  }
   if (accessTokenMemory) {
     config.headers.Authorization = `Bearer ${accessTokenMemory}`;
   }
